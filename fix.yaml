@@ -1,0 +1,30 @@
+issues:
+  - id: postcss-esm-module-error
+    context: web build
+    symptom: "ReferenceError: module is not defined in ES module scope (postcss.config.js)"
+    cause: "package.json sets type: module; PostCSS config in .js (CJS syntax)"
+    fix: "Switched PostCSS and Tailwind configs to CommonJS (.cjs)"
+    files:
+      - web/postcss.config.cjs
+      - web/tailwind.config.cjs
+    verified: true
+  - id: openai-responses-typings
+    context: api route build
+    symptom: "Type error: 'response_format' not in ResponseCreateParams types"
+    cause: "SDK typings mismatch for Responses API"
+    fix: "Cast client and payload to any for this call; kept runtime behavior"
+    files:
+      - web/app/api/suggest/route.ts
+    verified: true
+  - id: diff-match-patch-types
+    context: build typecheck
+    symptom: "Could not find a declaration file for module 'diff-match-patch'"
+    cause: "Missing @types package"
+    fix: "Installed @types/diff-match-patch as devDependency"
+    files:
+      - web/lib/diff.ts
+      - web/package.json
+    verified: true
+notes:
+  - The suggest API has a mock fallback when OPENAI_API_KEY is unset to allow local testing.
+  - Next.js pinned to 14.2.10, React 18.2.0 per spec constraints.

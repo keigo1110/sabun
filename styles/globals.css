@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	tab-size: 4;
+}
+
+html, body, #__next {
+	height: 100%;
+}
+
+body {
+	@apply bg-white text-gray-900;
+}
+
+/* Diff styles */
+.del { @apply line-through decoration-red-500 text-red-700; }
+.ins { @apply underline decoration-green-600 text-green-700; }
+.highlight { @apply bg-yellow-100 underline decoration-dotted; }
+.lp-highlight-line { @apply bg-gray-100; }
